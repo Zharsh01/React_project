@@ -35,6 +35,7 @@ const cartSlice = createSlice({
                 state.items = state.items.filter(item => item.id !== id);
                 state.totalQuantity -= existingItem.quantity;
             }
+            state.totalPrice = state.items.reduce((total, item) => total + item.price * item.quantity, 0);
         },
         applyTempQuantity(state, action) {
             const {id} = action.payload;
@@ -45,13 +46,10 @@ const cartSlice = createSlice({
             }
             state.totalPrice = state.items.reduce((total, item) => total + item.price * item.quantity, 0);
         },
-        clearCart(state) {
-            state.items = [];
-            state.totalQuantity = 0;
-        }
+        
     }
 });
 
-export const { addToCart, removeFromCart, clearCart, updateTempQuantity, applyTempQuantity } = cartSlice.actions;
+export const { addToCart, removeFromCart, updateTempQuantity, applyTempQuantity } = cartSlice.actions;
 
 export default cartSlice.reducer;

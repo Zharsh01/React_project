@@ -8,8 +8,8 @@ const App = () => {
   return (
     <div>
       <BrowserRouter>
+        <NavBar />
         <Routes>
-          <Route path="/" element={<NavBar />} />
           <Route path="/products" element={<ProductList />} />
           <Route path="/cart" element={<Cart />} />
         </Routes>
